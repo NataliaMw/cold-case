@@ -1,0 +1,65 @@
+{
+  "id": "riverside-1987",
+  "title": "The Riverside Mill Fire, 1987",
+  "brief": "On the night of 14 October 1987, a fire gutted the Riverside textile mill. The night watchman, Arthur Kells, was blamed for negligence and quietly dismissed. Thirty-seven years later, the case file has been reopened. Reconstruct what really happened that night.",
+  "numDetectives": 4,
+  "documents": [
+    {
+      "id": "doc-police-report",
+      "title": "Original Police Incident Report (15 Oct 1987)",
+      "visibleTo": [0, 1],
+      "body": "Fire reported 23:14 by a passing motorist. Watchman Arthur Kells stated he left his post at the east gate at approximately 22:00 to inspect the boiler room and did not return until the alarm. Officer Doyle noted the boiler room padlock was intact and unopened. Cause of ignition undetermined; electrical fault suspected in the north loft. Kells was the only person on site per the sign-in ledger."
+    },
+    {
+      "id": "doc-kells-statement",
+      "title": "Arthur Kells — Signed Statement (16 Oct 1987)",
+      "visibleTo": [0],
+      "body": "I did my 22:00 round of the boiler room like every night. The padlock was stiff so I never actually got it open — I checked it from outside and moved on to the north loft. I smelled smoke near the loft dye vats before I saw any flame. I ran to the east gate to raise the alarm. I never left the east gate before 22:00; the motorist is mistaken about seeing me on the river road."
+    },
+    {
+      "id": "doc-stationmaster",
+      "title": "Railway Stationmaster Log & Interview (2024 re-interview)",
+      "visibleTo": [1],
+      "body": "The 22:05 goods train was delayed on the night of the fire. I remember it because a man in a mill watchman's coat was standing on the river-road crossing at 22:10, well away from the mill, arguing with a second man by a parked van. I assumed he was on a break. The mill is a nine-minute walk from the crossing."
+    },
+    {
+      "id": "doc-insurance",
+      "title": "Insurance Assessor's File (Nov 1987)",
+      "visibleTo": [2],
+      "body": "Policy on the mill had been doubled six weeks before the fire at the request of co-owner R. Vane. Payout was contested but ultimately paid. Assessor noted the north loft dye vats used a solvent that could not self-ignite from an electrical fault at the temperatures recorded; an accelerant was 'not excluded but not proven'. Vane's van was seen at the mill earlier that week."
+    },
+    {
+      "id": "doc-diary",
+      "title": "Kells' Pocket Diary (recovered 2024)",
+      "visibleTo": [3],
+      "body": "Oct 14: Vane asked me again to 'take a long break' tonight and gave me an envelope. Told him no. Boiler padlock still busted, reported it 3x, nobody fixes it. Cold night. Going to do my rounds proper whatever he says."
+    },
+    {
+      "id": "doc-forensic",
+      "title": "Modern Forensic Re-analysis (2024)",
+      "visibleTo": [2, 3],
+      "body": "Burn pattern analysis places the ignition origin at the north loft dye vats, not the boiler room. Residual chemistry is consistent with an added solvent accelerant. Time-to-flashover modelling puts ignition between 22:00 and 22:20 — inconsistent with a single unattended electrical fault, consistent with a deliberate start."
+    }
+  ],
+  "plantedContradictions": [
+    {
+      "claim": "Kells left the mill and was on the river road before the fire.",
+      "supportedBy": "doc-stationmaster",
+      "contradictedBy": "doc-kells-statement",
+      "note": "Testimony conflict — who is reliable? The diary + envelope context matters."
+    },
+    {
+      "claim": "The fire started as an accidental electrical fault in the north loft.",
+      "supportedBy": "doc-police-report",
+      "contradictedBy": "doc-forensic",
+      "note": "1987 assumption overturned by modern forensics; accelerant implied."
+    },
+    {
+      "claim": "Kells was negligent and to blame.",
+      "supportedBy": "doc-police-report",
+      "contradictedBy": "doc-diary",
+      "note": "Diary shows Kells refused a bribe to leave and insisted on doing rounds."
+    }
+  ],
+  "trueSolution": "The fire was not an accident and Kells was not to blame. Co-owner R. Vane, who had doubled the insurance six weeks prior, attempted to bribe Kells to leave his post (diary + envelope). Kells refused. The stationmaster saw a man in a watchman's coat arguing with a second man by a van at 22:10 — most consistent with Vane (or an accomplice) near the mill, not Kells abandoning his post. Modern forensics place ignition at the dye vats with an accelerant between 22:00–22:20, ruling out the electrical-fault story. The strongest evidence-backed conclusion: insurance-motivated arson by Vane, with Kells wrongly scapegoated."
+}

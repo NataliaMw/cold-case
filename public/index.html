@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cold Case</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="masthead">
+        <div>
+          <p class="eyebrow">Live evidence room</p>
+          <h1>Cold Case</h1>
+          <p class="tagline">The city keeps secrets. The citations do not.</p>
+        </div>
+        <div id="roomBadge" class="room-badge hidden"></div>
+      </section>
+
+      <section id="status" class="status hidden"></section>
+      <section id="reaction" class="reaction hidden">
+        <span></span>
+      </section>
+
+      <section id="joinScreen" class="panel join-panel">
+        <div>
+          <p class="eyebrow">Detective desk</p>
+          <h2>Enter the case room</h2>
+          <p class="muted">Create a classroom room, join an existing code, or launch a solo demo with bot-filled seats.</p>
+        </div>
+        <form id="joinForm" class="join-grid">
+          <label>
+            Name
+            <input id="nameInput" name="name" autocomplete="name" required maxlength="40" placeholder="Natalia">
+          </label>
+          <label>
+            Room code
+            <input id="roomInput" name="room" maxlength="4" placeholder="ABCD">
+          </label>
+          <div class="button-row">
+            <button id="quickBtn" type="button">Solo Demo / Quick Match</button>
+            <button id="createBtn" type="button" class="secondary">Create room</button>
+            <button type="submit" class="secondary">Join room</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="gameScreen" class="hidden">
+        <nav class="case-nav">
+          <div>
+            <p id="caseTitle" class="case-title"></p>
+            <p id="caseBrief" class="case-brief"></p>
+          </div>
+          <div class="nav-actions">
+            <div class="phase-chip" id="phaseChip"></div>
+          </div>
+        </nav>
+
+        <section id="lobbyView" class="phase-view hidden">
+          <div class="board-grid">
+            <section class="panel">
+              <p class="eyebrow">Teams</p>
+              <h2>Lobby</h2>
+              <div id="playersList" class="players-list"></div>
+              <form id="caseForm" class="case-form host-only hidden">
+                <label>
+                  Teacher: create a case from your own topic
+                  <input id="topicInput" maxlength="160" placeholder="Example: the missing launch notes from Apollo 11">
+                </label>
+                <button type="submit" class="secondary">Generate case</button>
+                <p id="caseSource" class="muted"></p>
+              </form>
+              <button id="advanceBtn" class="host-only hidden">Start investigation</button>
+            </section>
+            <section class="panel teacher-panel">
+              <p class="eyebrow">Teacher desk</p>
+              <h2>Dashboard</h2>
+              <div id="classSummaryLobby" class="summary-grid"></div>
+              <div id="teacherStatsLobby" class="teacher-stats"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="investigationView" class="phase-view hidden">
+          <div class="board-grid wide-left">
+            <section>
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Private archive</p>
+                  <h2>Your evidence</h2>
+                </div>
+                <span id="detectiveSeat" class="pin-label"></span>
+              </div>
+              <div id="docsList" class="evidence-grid"></div>
+            </section>
+            <section class="panel">
+              <p class="eyebrow">Timeline</p>
+              <h2>Submit cited entry</h2>
+              <form id="entryForm" class="stack-form">
+                <label>
+                  Claim
+                  <textarea id="claimInput" required maxlength="500" placeholder="What happened, and when?"></textarea>
+                </label>
+                <label>
+                  Exact quote
+                  <textarea id="quoteInput" required maxlength="1000" placeholder="Paste a sentence from your source."></textarea>
+                </label>
+                <label>
+                  Source
+                  <select id="sourceSelect" required></select>
+                </label>
+                <button type="submit">Pin to timeline</button>
+              </form>
+              <div id="ownTimeline" class="timeline-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="challengeView" class="phase-view hidden">
+          <div class="board-grid wide-left">
+            <section>
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Rival board</p>
+                  <h2>Challenge a timeline</h2>
+                </div>
+                <span id="scoreStrip" class="pin-label"></span>
+              </div>
+              <div class="string-board">
+                <svg aria-hidden="true" viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <path d="M2 19 C22 3 38 25 55 8 S82 4 98 18"></path>
+                </svg>
+              </div>
+              <div id="rivalTimeline" class="timeline-list large"></div>
+            </section>
+            <section class="panel">
+              <p class="eyebrow">Your files</p>
+              <h2>Challenge form</h2>
+              <form id="challengeForm" class="stack-form">
+                <label>
+                  Rival entry
+                  <select id="entrySelect" required></select>
+                </label>
+                <label>
+                  Contradicting quote
+                  <textarea id="contradictInput" required maxlength="1000" placeholder="Paste the passage that breaks their claim."></textarea>
+                </label>
+                <label>
+                  Source
+                  <select id="challengeSourceSelect" required></select>
+                </label>
+                <button type="submit">Raise challenge</button>
+              </form>
+              <button id="demoFillBtn" type="button" class="ghost">Use demo challenge quote</button>
+            </section>
+          </div>
+        </section>
+
+        <section id="verdictView" class="phase-view hidden">
+          <div class="board-grid">
+            <section class="panel verdict-panel">
+              <p class="eyebrow">Verdict</p>
+              <h2>True solution</h2>
+              <p id="trueSolution"></p>
+              <div id="scoreboard" class="scoreboard"></div>
+            </section>
+            <section class="panel teacher-panel">
+              <p class="eyebrow">Teacher desk</p>
+              <h2>Dashboard</h2>
+              <div id="classSummaryVerdict" class="summary-grid"></div>
+              <div id="teacherStatsVerdict" class="teacher-stats"></div>
+            </section>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
