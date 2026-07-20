@@ -49,13 +49,14 @@ OPENAI_API_KEY=sk-... node server.js
 
 ## How GPT-5.6 Is Used
 
-Cold Case makes three structured JSON calls:
+GPT-5.6 is the engine of Cold Case: it authors the cases and it referees the game. Two jobs the game cannot do well any other way:
 
-1. `generateArchive(topic, numDetectives)` creates a fictional classroom-safe archive in the same schema as the Riverside case: documents, asymmetric `visibleTo` seats, planted contradictions, and a true solution.
-2. `verifyCitation(claim, quote, doc)` judges whether an existing quote supports a student's claim. Quote existence is checked in server code first.
-3. `adjudicateChallenge(claim, contradictingQuote, doc)` judges whether a cited passage contradicts a rival claim. Quote existence is checked in server code first.
+1. **Case author** - `generateArchive(topic, numDetectives)` turns any teacher's topic into a full playable archive in the Riverside schema: dense source documents, an asymmetric `visibleTo` map so each detective holds different evidence, deliberately planted contradictions between sources, and a hidden true solution. This is the feature that makes the game subject-universal - it is what lets a history, biology, or civics teacher hand in a topic and get a real case back.
+2. **Evidence referee** - during play, `verifyCitation(claim, quote, doc)` judges whether a cited quote actually *supports* a student's claim, and `adjudicateChallenge(claim, contradictingQuote, doc)` judges whether a rival's cited passage genuinely *contradicts* it. Quote *existence* is a plain string check in server code; the semantic judgment of support-versus-contradiction is the model's, because that is a reading-comprehension call, not a substring match.
 
-Every model result uses a confidence gate. If confidence is below `0.6`, the UI marks the result as "referee unsure - teacher decides" and no automatic points swing occurs.
+Every model result passes a confidence gate. If confidence is below `0.6`, the UI marks it "referee unsure - teacher decides" and no automatic points swing - the game never launders uncertain model judgment as fact.
+
+A deterministic offline mode exists as a fallback (see below) so a classroom demo survives a dead network, but GPT-5.6 is the intended engine and does the generative and semantic work the fallback only approximates.
 
 ## Architectural Decisions
 
@@ -70,6 +71,18 @@ Every model result uses a confidence gate. If confidence is below `0.6`, the UI 
 **Confidence-gated adjudication:** The game never pretends uncertain model judgment is fact. Low-confidence citations and challenges are routed to the teacher instead of changing the score.
 
 **In-memory rooms plus JSON state:** Room state lives in memory for speed and is mirrored to `data/state.json` so a local demo can survive a restart. No database is needed for the submission demo.
+
+## How Codex Was Used
+
+The core of Cold Case was built with Codex in a single continuous session, which is where the majority of the functionality was written: the zero-dependency server, the phase state machine, the citation and challenge scoring, the GPT-5.6 game-master calls with their confidence gate and offline fallback, the teacher dashboard, the solo Quick Match demo mode, and the noir client.
+
+Codex accelerated the mechanical build - scaffolding the HTTP server, the polling loop, and the client screens - so the design effort could go where it mattered: the game rules, the citation-versus-challenge scoring model, and the reliability decisions below.
+
+Key decisions made during the build:
+- **Polling over websockets** for demo robustness on school networks.
+- **Offline-first fallback** so the game never depends on a live network or a valid key to be playable.
+- **Confidence-gated adjudication** so uncertain model calls route to the teacher instead of silently swinging the score.
+- **One shared JSON case schema** for hardcoded and generated cases, which is what makes the format subject-universal.
 
 ## Tech Stack
 
