@@ -537,7 +537,7 @@ th {
   .board-grid.wide-left,
   .players-list,
   .summary-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   h1 {

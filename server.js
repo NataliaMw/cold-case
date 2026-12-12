@@ -665,6 +665,11 @@ const server = http.createServer(async (req, res) => {
   const pathname = url.pathname;
 
   try {
+    if (pathname === '/favicon.ico') {
+      res.writeHead(204);
+      return res.end();
+    }
+
     if (pathname === '/api/health') {
       return sendJSON(res, 200, {
         ok: true,
