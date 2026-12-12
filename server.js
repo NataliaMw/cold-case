@@ -1,9 +1,4 @@
 #!/usr/bin/env node
-/**
- * Cold Case - live classroom detective game.
- * Zero-dependency Node.js server. Run: node server.js
- * Uses GPT-5.6 when OPENAI_API_KEY is set; otherwise the offline demo stays playable.
- */
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -26,7 +21,6 @@ const DEFAULT_DETECTIVES = 4;
 
 const riversideCase = normalizeCase(JSON.parse(fs.readFileSync(CASE_FILE, 'utf8')), 'riverside-1987');
 
-/* ---------------- persistence ---------------- */
 let state = { rooms: {} };
 function load() {
   try {
@@ -41,7 +35,6 @@ function save() {
   fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2));
 }
 
-/* ---------------- helpers ---------------- */
 function clone(obj) {
   return JSON.parse(JSON.stringify(obj));
 }
@@ -129,7 +122,6 @@ function publicPlayer(player) {
   };
 }
 
-/* ---------------- case validation ---------------- */
 function normalizeCase(raw, fallbackId) {
   if (!raw || typeof raw !== 'object') throw new Error('Case must be an object');
   const numDetectives = Number(raw.numDetectives || DEFAULT_DETECTIVES);
@@ -175,7 +167,6 @@ function normalizeCase(raw, fallbackId) {
   };
 }
 
-/* ---------------- OpenAI JSON helper ---------------- */
 async function openAIJSON(name, system, user, schema, timeoutMs) {
   if (!API_KEY) throw new Error('OPENAI_API_KEY is not set');
   const controller = new AbortController();
@@ -274,7 +265,6 @@ const archiveSchema = {
   }
 };
 
-/* ---------------- AI seams and offline fallback ---------------- */
 function offlineArchive() {
   return clone(riversideCase);
 }
@@ -298,7 +288,6 @@ function offlineAdjudicateChallenge(claim, contradictingQuote, doc) {
 }
 
 async function generateArchive(topic, numDetectives) {
-  // AI SEAM: GPT-5.6 generates a strict JSON archive; failures fall back to Riverside.
   const safeTopic = cleanString(topic, '', 160);
   const seats = Math.max(2, Math.min(8, Number(numDetectives) || DEFAULT_DETECTIVES));
   if (!API_KEY || !safeTopic) return offlineArchive();
@@ -322,7 +311,6 @@ async function generateArchive(topic, numDetectives) {
 }
 
 async function verifyCitation(claim, quote, doc) {
-  // AI SEAM: GPT-5.6 judges support only after code verifies the quote exists.
   const quoteExists = quoteExistsInDoc(quote, doc);
   if (!quoteExists) return { quoteExists, supports: false, confidence: 1, reason: 'quote not found in cited source' };
   if (!API_KEY) return offlineVerifyCitation(claim, quote, doc);
@@ -347,7 +335,6 @@ async function verifyCitation(claim, quote, doc) {
 }
 
 async function adjudicateChallenge(claim, contradictingQuote, doc) {
-  // AI SEAM: GPT-5.6 judges contradiction only after code verifies the quote exists.
   const quoteExists = quoteExistsInDoc(contradictingQuote, doc);
   if (!quoteExists) return { quoteExists, contradicts: false, confidence: 1, reason: 'quote not found in cited source' };
   if (!API_KEY) return offlineAdjudicateChallenge(claim, contradictingQuote, doc);
@@ -371,7 +358,6 @@ async function adjudicateChallenge(claim, contradictingQuote, doc) {
   }
 }
 
-/* ---------------- scoring and dashboards ---------------- */
 function citationAutoAccepted(entry) {
   return entry.validation.quoteExists && entry.validation.supports && entry.validation.confidence >= CONFIDENCE_GATE;
 }
@@ -477,7 +463,6 @@ function buildTeacherStats(room) {
   });
 }
 
-/* ---------------- rooms ---------------- */
 function createRoom(caseData) {
   const code = shortCode();
   const room = {
@@ -587,7 +572,6 @@ async function createQuickMatch(name) {
   return { room, human };
 }
 
-/* ---------------- room views ---------------- */
 function roomView(room, player) {
   recomputeScores(room);
   return {
@@ -615,7 +599,6 @@ function roomView(room, player) {
   };
 }
 
-/* ---------------- http ---------------- */
 function sendJSON(res, code, obj) {
   const body = JSON.stringify(obj);
   res.writeHead(code, {

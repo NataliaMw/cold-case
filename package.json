@@ -1,0 +1,12 @@
+{
+  "name": "cold-case",
+  "version": "1.0.0",
+  "description": "Live multiplayer detective game: rival teams reconstruct an evidence-cited timeline and challenge each other's claims.",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}

@@ -473,7 +473,7 @@ button.ghost {
 
 .summary-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(88px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
   gap: 8px;
   margin-bottom: 14px;
 }

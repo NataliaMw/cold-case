@@ -4,6 +4,12 @@ Cold Case is a live multiplayer detective game for high-school classrooms. Rival
 
 Positioning: **Detection tools ask "did AI write this?" Cold Case asks the only question that matters: can students read evidence and defend a claim - live, together.**
 
+![Investigation: each detective holds a different private archive](docs/investigation.png)
+
+| Challenge phase | Verdict and teacher dashboard |
+| --- | --- |
+| ![Challenging a rival timeline entry with a quote from a private document](docs/challenge.png) | ![True solution, team scores and the teacher dashboard](docs/verdict.png) |
+
 ## Education Thesis
 
 AI can erode deep reading when it becomes an answer machine. It can also erode the habit of following an argument all the way from evidence to claim. Cold Case flips the role: the model becomes the game master and evidence referee, while the students do the hard human work of reading, citing, challenging, conceding, and defending reasoning in public.
@@ -12,30 +18,33 @@ Students are not treated like suspects. They are detectives.
 
 ## How To Run
 
-No install step is required.
+Needs Node.js 18 or newer. No install step, no dependencies.
 
 ```bash
-node server.js
+npm start
 ```
 
-Then open:
+Open `http://localhost:3000` (set `PORT` to use another one).
 
-```text
-http://localhost:3000
-```
+It is not hosted anywhere: rooms live in the server's memory, so it needs a running Node process and a static site host will not do.
 
-Tested flow:
+Fastest way to see it work:
 
-1. Run `node server.js`.
-2. Open `http://localhost:3000`.
-3. Enter a name and click `Solo Demo / Quick Match`.
-4. Click `Open challenges`.
-5. Select the rival entry about Kells not leaving the east gate.
-6. Click `Use demo challenge quote`.
-7. Click `Raise challenge` and watch the points swing.
-8. Click `Reveal verdict` to show the solution and teacher dashboard.
+1. Enter a name and click `Solo Demo / Quick Match`.
+2. Click `Open challenges`.
+3. Select the rival entry about Kells not leaving the east gate.
+4. Click `Use demo challenge quote`, then `Raise challenge`, and watch the points swing.
+5. Click `Reveal verdict` to show the solution and the teacher dashboard.
 
 For a live two-player test, open a second browser or incognito window, create a normal room in the first window, then join the displayed room code from the second window.
+
+## Tests
+
+```bash
+npm test
+```
+
+Starts the server with no API key and plays a quick match through to a verdict: a real quote from a private document wins a challenge, a made-up quote earns nothing.
 
 ## No API Key vs With API Key
 
@@ -95,3 +104,11 @@ Key decisions made during the build:
 ## Subject-Universal
 
 The Riverside fire is the default demo case, but the format is not tied to crime fiction. A teacher can drop in any archive or generate one from a topic: history primary sources, conflicting science claims, literary interpretations, legal evidence, policy debates, or local civics documents.
+
+## What I Would Do Next
+
+Run it with a real class and read every case where the referee and the teacher disagree, then move the rooms out of memory so more than one class can share a server.
+
+## Why I Made It
+
+I teach, and I am tired of the question "did AI write this?". I would rather know whether a student can read the evidence and defend what they say out loud.
